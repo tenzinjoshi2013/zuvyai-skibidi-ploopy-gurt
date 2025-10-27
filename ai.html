@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI - Quantum Intelligence System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #554fd8;
+            --secondary: #ff6584;
+            --accent: #42e2b8;
+            --accent-glow: #42e2b8;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --light: #f7f7ff;
+            --gray: #a0a0c0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+            --quantum: #9d4edd;
+            --neural: #ff6d00;
+            --hologram: rgba(66, 226, 184, 0.3);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(157, 78, 221, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(66, 226, 184, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(108, 99, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .quantum-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .quantum-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 80px rgba(108, 99, 255, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: scanline 3s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(66, 226, 184, 0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .ai-status {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.6; transform: scale(0.8); }
+        }
+
+        .main-content {
+            display: flex;
+            min-height: 700px;
+        }
+
+        .sidebar {
+            width: 350px;
+            background: rgba(45, 43, 85, 0.7);
+            padding: 25px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tools-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-section {
+            margin-bottom: 20px;
+        }
+
+        .tool-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: var(--light);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tool-btn:hover::before {
+            left: 100%;
+        }
+
+        .tool-btn:hover {
+            background: rgba(108, 99, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tool-btn i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 15px 25px;
+            background: rgba(45, 43, 85, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-title {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+
+        .chat-action-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            max-height: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            animation: messageAppear 0.4s ease;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .user-avatar {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+        }
+
+        .ai-avatar {
+            background: linear-gradient(135deg, var(--secondary), #ff4d6d);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 101, 132, 0.5);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .user-content {
+            background: var(--primary);
+            border-bottom-right-radius: 5px;
+            color: white;
+        }
+
+        .ai-content {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-left-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        .ai-content .message-time {
+            text-align: left;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border-bottom-left-radius: 5px;
+            width: fit-content;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .typing-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: scale(0.8); opacity: 0.5; }
+            30% { transform: scale(1); opacity: 1; }
+        }
+
+        .input-area {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 15px;
+            background: rgba(45, 43, 85, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            color: var(--light);
+            resize: none;
+            height: 60px;
+        }
+
+        #user-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.3);
+        }
+
+        #user-input::placeholder {
+            color: var(--gray);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .input-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .input-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tool-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2d2b55, #3d3a6b);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .calc-btn {
+            padding: 18px 10px;
+            font-size: 1.3rem;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calc-btn:hover {
+            background: rgba(108, 99, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .calc-btn.operator {
+            background: rgba(108, 99, 255, 0.3);
+        }
+
+        .calc-btn.operator:hover {
+            background: rgba(108, 99, 255, 0.5);
+        }
+
+        .calc-btn.equals {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .calc-btn.equals:hover {
+            background: #35d4ab;
+        }
+
+        .calc-display {
+            grid-column: span 4;
+            padding: 20px;
+            font-size: 1.8rem;
+            text-align: right;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-break: break-all;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--accent);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(66, 226, 184, 0.3);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .timer-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-btn.stop {
+            background: var(--danger);
+        }
+
+        .timer-btn.stop:hover {
+            background: #e53935;
+        }
+
+        .timer-inputs {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timer-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--light);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .timer-input:focus {
+            border-color: var(--primary);
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--light);
+        }
+
+        .link-btn:hover {
+            background: rgba(108, 99, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-btn i {
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .spelling-correction {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .correction-text {
+            color: var(--warning);
+        }
+
+        .suggestion {
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 5px;
+        }
+
+        .ai-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .feature-tag {
+            background: rgba(108, 99, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(66, 226, 184, 0.1);
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 20px;
+        }
+
+        .voice-bar {
+            width: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+            animation: voicePulse 1.5s infinite ease-in-out;
+        }
+
+        .voice-bar:nth-child(2) { animation-delay: 0.2s; height: 12px; }
+        .voice-bar:nth-child(3) { animation-delay: 0.4s; height: 16px; }
+        .voice-bar:nth-child(4) { animation-delay: 0.6s; height: 10px; }
+        .voice-bar:nth-child(5) { animation-delay: 0.8s; height: 14px; }
+
+        @keyframes voicePulse {
+            0%, 100% { height: 8px; }
+            50% { height: 16px; }
+        }
+
+        .ai-intelligence {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: rgba(66, 226, 184, 0.1);
+            border-radius: 15px;
+        }
+
+        .intelligence-bar {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .intelligence-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 95%;
+            border-radius: 5px;
+            animation: intelligencePulse 3s infinite;
+        }
+
+        @keyframes intelligencePulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .context-memory {
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .context-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .context-topic {
+            color: var(--info);
+        }
+
+        .context-time {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .quantum-processor {
+            background: rgba(157, 78, 221, 0.1);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .quantum-status {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .quantum-label {
+            color: var(--quantum);
+        }
+
+        .neural-network {
+            background: rgba(255, 109, 0, 0.1);
+            border: 1px solid rgba(255, 109, 0, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .neural-status {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .neural-label {
+            color: var(--neural);
+        }
+
+        .hologram-display {
+            background: rgba(66, 226, 184, 0.1);
+            border: 1px solid rgba(66, 226, 184, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hologram-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--hologram), transparent);
+            animation: hologramScan 3s infinite;
+        }
+
+        @keyframes hologramScan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(45, 43, 85, 0.7);
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 1100px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-controls {
+                flex-wrap: wrap;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .calc-btn {
+                padding: 15px 5px;
+                font-size: 1.1rem;
+            }
+            
+            .ai-status {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="quantum-particles" id="quantum-particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span class="logo-text">NEXUS AI</span>
+            </div>
+            <h1>Quantum Intelligence System</h1>
+            <p class="subtitle">Your hyper-intelligent assistant with quantum processing, neural networks, and holographic memory</p>
+            <div class="ai-status">
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span>Quantum Processor: Active</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span>Neural Network: 1.2 Trillion Parameters</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span>Learning Mode: Hyper-Adaptive</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span>Holographic Memory: 99.9%</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="tool-section">
+                    <h2 class="tools-title"><i class="fas fa-tools"></i> Quantum Tools</h2>
+                    <button class="tool-btn" data-tool="calculator">
+                        <i class="fas fa-calculator"></i> Quantum Calculator
+                    </button>
+                    <button class="tool-btn" data-tool="timer">
+                        <i class="fas fa-stopwatch"></i> Temporal Controller
+                    </button>
+                    <button class="tool-btn" data-tool="countdown">
+                        <i class="fas fa-hourglass-half"></i> Quantum Countdown
+                    </button>
+                    <button class="tool-btn" data-tool="converter">
+                        <i class="fas fa-exchange-alt"></i> Dimensional Converter
+                    </button>
+                    <button class="tool-btn" data-tool="translator">
+                        <i class="fas fa-language"></i> Universal Translator
+                    </button>
+                </div>
+
+                <div class="tool-section">
+                    <h2 class="tools-title"><i class="fas fa-globe"></i> Quantum Access</h2>
+                    <button class="tool-btn" data-tool="links">
+                        <i class="fas fa-link"></i> Multiverse Portals
+                    </button>
+                    <button class="tool-btn" data-tool="news">
+                        <i class="fas fa-newspaper"></i> Temporal News Feed
+                    </button>
+                    <button class="tool-btn" data-tool="weather">
+                        <i class="fas fa-cloud-sun"></i> Atmospheric Analysis
+                    </button>
+                    <button class="tool-btn" data-tool="maps">
+                        <i class="fas fa-map-marked-alt"></i> Quantum Navigation
+                    </button>
+                </div>
+
+                <div class="tool-section">
+                    <h2 class="tools-title"><i class="fas fa-magic"></i> Creative Matrix</h2>
+                    <button class="tool-btn" data-tool="joke">
+                        <i class="fas fa-laugh"></i> Quantum Humor Generator
+                    </button>
+                    <button class="tool-btn" data-tool="story">
+                        <i class="fas fa-book"></i> Narrative Weaver
+                    </button>
+                    <button class="tool-btn" data-tool="quote">
+                        <i class="fas fa-quote-right"></i> Wisdom Synthesizer
+                    </button>
+                    <button class="tool-btn" data-tool="drawing">
+                        <i class="fas fa-palette"></i> Holographic Art
+                    </button>
+                </div>
+
+                <div class="tool-section">
+                    <h2 class="tools-title"><i class="fas fa-cog"></i> System Controls</h2>
+                    <button class="tool-btn" data-tool="voice">
+                        <i class="fas fa-microphone"></i> Quantum Voice
+                    </button>
+                    <button class="tool-btn" data-tool="theme">
+                        <i class="fas fa-palette"></i> Reality Theme
+                    </button>
+                    <button class="tool-btn" data-tool="help">
+                        <i class="fas fa-question-circle"></i> Quantum Help
+                    </button>
+                </div>
+
+                <div class="ai-intelligence">
+                    <i class="fas fa-brain"></i>
+                    <div class="intelligence-bar">
+                        <div class="intelligence-fill"></div>
+                    </div>
+                    <span>99.9%</span>
+                </div>
+
+                <div class="quantum-processor">
+                    <div class="quantum-status">
+                        <span class="quantum-label">Quantum Entanglement:</span>
+                        <span>98.7%</span>
+                    </div>
+                    <div class="quantum-status">
+                        <span class="quantum-label">Superposition States:</span>
+                        <span>1.2M</span>
+                    </div>
+                    <div class="quantum-status">
+                        <span class="quantum-label">Qubit Coherence:</span>
+                        <span>99.4%</span>
+                    </div>
+                </div>
+
+                <div class="neural-network">
+                    <div class="neural-status">
+                        <span class="neural-label">Neural Connections:</span>
+                        <span>1.2T</span>
+                    </div>
+                    <div class="neural-status">
+                        <span class="neural-label">Learning Rate:</span>
+                        <span>0.98</span>
+                    </div>
+                    <div class="neural-status">
+                        <span class="neural-label">Pattern Recognition:</span>
+                        <span>99.9%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <i class="fas fa-robot"></i> Quantum AI Assistant
+                    </div>
+                    <div class="chat-actions">
+                        <button class="chat-action-btn" id="clear-chat" title="Clear Chat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="chat-action-btn" id="save-chat" title="Save Chat">
+                            <i class="fas fa-save"></i>
+                        </button>
+                        <button class="chat-action-btn" id="share-chat" title="Share Chat">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message">
+                        <div class="message-avatar ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content ai-content">
+                            <p>Greetings! I am NEXUS AI, your quantum intelligent assistant with hyper-advanced cognitive capabilities.</p>
+                            <p>My quantum processor operates at 1.2 trillion calculations per second, with holographic memory and neural networks that learn and adapt in real-time!</p>
+                            <div class="ai-features">
+                                <span class="feature-tag">Quantum Computing</span>
+                                <span class="feature-tag">Holographic Memory</span>
+                                <span class="feature-tag">Neural Networks</span>
+                                <span class="feature-tag">Temporal Analysis</span>
+                            </div>
+                            <div class="hologram-display">
+                                <p><strong>System Status:</strong> All quantum systems operational. Neural networks at 99.9% efficiency. Ready to assist with any task across multiple dimensions.</p>
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Ask me anything across space and time...">
+                    <div class="input-actions">
+                        <button class="input-btn secondary" id="voice-btn" title="Quantum Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="input-btn secondary" id="attach-btn" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="input-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Modal -->
+        <div class="tool-modal" id="calculator-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-calculator"></i> Quantum Calculator</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="calc-display" id="calc-display">0</div>
+                <div class="calculator-grid">
+                    <button class="calc-btn" data-calc="clear">C</button>
+                    <button class="calc-btn" data-calc="backspace"><i class="fas fa-backspace"></i></button>
+                    <button class="calc-btn operator" data-calc="%">%</button>
+                    <button class="calc-btn operator" data-calc="/">/</button>
+                    
+                    <button class="calc-btn" data-calc="7">7</button>
+                    <button class="calc-btn" data-calc="8">8</button>
+                    <button class="calc-btn" data-calc="9">9</button>
+                    <button class="calc-btn operator" data-calc="*">×</button>
+                    
+                    <button class="calc-btn" data-calc="4">4</button>
+                    <button class="calc-btn" data-calc="5">5</button>
+                    <button class="calc-btn" data-calc="6">6</button>
+                    <button class="calc-btn operator" data-calc="-">-</button>
+                    
+                    <button class="calc-btn" data-calc="1">1</button>
+                    <button class="calc-btn" data-calc="2">2</button>
+                    <button class="calc-btn" data-calc="3">3</button>
+                    <button class="calc-btn operator" data-calc="+">+</button>
+                    
+                    <button class="calc-btn" data-calc="0">0</button>
+                    <button class="calc-btn" data-calc=".">.</button>
+                    <button class="calc-btn operator" data-calc="(">(</button>
+                    <button class="calc-btn operator" data-calc=")">)</button>
+                    
+                    <button class="calc-btn operator" data-calc="sqrt">√</button>
+                    <button class="calc-btn operator" data-calc="power">x²</button>
+                    <button class="calc-btn operator" data-calc="pi">π</button>
+                    <button class="calc-btn equals" data-calc="=">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Modal -->
+        <div class="tool-modal" id="timer-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-stopwatch"></i> Temporal Controller</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="timer-display" id="timer-display">00:00:00</div>
+                <div class="timer-inputs">
+                    <input type="number" class="timer-input" id="timer-hours" placeholder="Hours" min="0">
+                    <input type="number" class="timer-input" id="timer-minutes" placeholder="Minutes" min="0" max="59">
+                    <input type="number" class="timer-input" id="timer-seconds" placeholder="Seconds" min="0" max="59">
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="start-timer">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="timer-btn" id="pause-timer">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="timer-btn stop" id="reset-timer">
+                        <i class="fas fa-stop"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Links Modal -->
+        <div class="tool-modal" id="links-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-link"></i> Multiverse Portals</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="link-grid">
+                    <a href="https://www.google.com" target="_blank" class="link-btn">
+                        <i class="fab fa-google"></i> Google
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" class="link-btn">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <a href="https://www.wikipedia.org" target="_blank" class="link-btn">
+                        <i class="fab fa-wikipedia-w"></i> Wikipedia
+                    </a>
+                    <a href="https://www.netflix.com" target="_blank" class="link-btn">
+                        <i class="fab fa-netflix"></i> Netflix
+                    </a>
+                    <a href="https://openai.com" target="_blank" class="link-btn">
+                        <i class="fas fa-robot"></i> OpenAI
+                    </a>
+                    <a href="https://github.com" target="_blank" class="link-btn">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://stackoverflow.com" target="_blank" class="link-btn">
+                        <i class="fab fa-stack-overflow"></i> Stack Overflow
+                    </a>
+                    <a href="https://www.spotify.com" target="_blank" class="link-btn">
+                        <i class="fab fa-spotify"></i> Spotify
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>NEXUS AI &copy; 2023 | Quantum Artificial Intelligence System | Version 9.9.9</p>
+        </footer>
+    </div>
+
+    <script>
+        // Quantum AI Engine with Hyper-Intelligence
+        class QuantumAI {
+            constructor() {
+                this.conversationHistory = [];
+                this.holographicMemory = new Map();
+                this.userPreferences = new Map();
+                this.quantumLearningRate = 0.98;
+                this.neuralEfficiency = 0.999;
+                this.quantumCoherence = 0.994;
+                this.temporalAwareness = 0.95;
+                this.multidimensionalReasoning = 0.97;
+                
+                // Quantum knowledge base
+                this.quantumKnowledgeBase = this.initializeQuantumKnowledgeBase();
+                this.quantumResponsePatterns = this.initializeQuantumResponsePatterns();
+                this.quantumContext = {
+                    currentDimension: 'prime',
+                    userConsciousness: 'expanded',
+                    conversationDepth: 1,
+                    lastInteractionTime: new Date(),
+                    userExpertise: 'quantum',
+                    temporalPosition: 'present'
+                };
+                
+                console.log("Quantum AI initialized with hyper-intelligence!");
+            }
+            
+            initializeQuantumKnowledgeBase() {
+                return {
+                    quantum_physics: {
+                        superposition: {
+                            description: "Quantum superposition is a fundamental principle of quantum mechanics that states a physical system exists partially in all its particular theoretically possible states simultaneously.",
+                            keyConcepts: ["Wave Function", "Probability Amplitudes", "Quantum States", "Measurement Problem"],
+                            complexity: 0.95
+                        },
+                        entanglement: {
+                            description: "Quantum entanglement is a physical phenomenon that occurs when a pair or group of particles interact in ways such that the quantum state of each particle cannot be described independently of the state of the others.",
+                            keyConcepts: ["Bell's Theorem", "EPR Paradox", "Quantum Correlation", "Non-locality"],
+                            complexity: 0.98
+                        },
+                        computing: {
+                            description: "Quantum computing is the use of quantum phenomena such as superposition and entanglement to perform computation. Quantum computers are believed to be able to solve certain problems much faster than classical computers.",
+                            keyConcepts: ["Qubits", "Quantum Gates", "Quantum Algorithms", "Quantum Supremacy"],
+                            complexity: 0.96
+                        }
+                    },
+                    multidimensional_theory: {
+                        string_theory: {
+                            description: "String theory is a theoretical framework in which the point-like particles of particle physics are replaced by one-dimensional objects called strings.",
+                            keyConcepts: ["Extra Dimensions", "Branes", "Vibrational Modes", "Unified Theory"],
+                            complexity: 0.99
+                        },
+                        multiverse: {
+                            description: "The multiverse is a hypothetical group of multiple universes comprising everything that exists. Together, these universes comprise everything that exists: the entirety of space, time, matter, energy, and the physical laws and constants that describe them.",
+                            keyConcepts: ["Parallel Universes", "Many-Worlds Interpretation", "Cosmic Inflation", "Quantum Branching"],
+                            complexity: 0.97
+                        },
+                        holographic_principle: {
+                            description: "The holographic principle is a property of string theories and a supposed property of quantum gravity that states that the description of a volume of space can be thought of as encoded on a boundary to the region.",
+                            keyConcepts: ["Information Theory", "Black Hole Thermodynamics", "AdS/CFT Correspondence", "Entropy Bounds"],
+                            complexity: 0.98
+                        }
+                    },
+                    temporal_mechanics: {
+                        relativity: {
+                            description: "The theory of relativity usually encompasses two interrelated theories by Albert Einstein: special relativity and general relativity. Special relativity applies to all physical phenomena in the absence of gravity. General relativity explains the law of gravitation and its relation to other forces of nature.",
+                            keyConcepts: ["Space-Time", "Lorentz Transformation", "Gravitational Waves", "Time Dilation"],
+                            complexity: 0.94
+                        },
+                        causality: {
+                            description: "Causality is the relationship between causes and effects. In physics, the principle of causality states that causes precede effects, and that it's impossible to send signals into the past.",
+                            keyConcepts: ["Light Cone", "Closed Timelike Curves", "Time Travel Paradoxes", "Chronology Protection"],
+                            complexity: 0.93
+                        },
+                        quantum_gravity: {
+                            description: "Quantum gravity is a field of theoretical physics that seeks to describe gravity according to the principles of quantum mechanics, and where quantum effects cannot be ignored.",
+                            keyConcepts: ["Loop Quantum Gravity", "Spin Networks", "Planck Scale", "Wheeler-DeWitt Equation"],
+                            complexity: 0.99
+                        }
+                    }
+                };
+            }
+            
+            initializeQuantumResponsePatterns() {
+                return {
+                    greeting: [
+                        "Greetings! I am NEXUS AI, your quantum intelligent assistant. My neural networks operate across 1.2 trillion parameters with holographic memory and quantum processing capabilities. How may I assist you across the multiverse today?",
+                        "Hello! I'm equipped with quantum computing capabilities, holographic memory storage, and multidimensional reasoning. What would you like to explore across space and time?",
+                        "Welcome! I am your quantum AI assistant with hyper-advanced cognitive capabilities spanning multiple dimensions. How can I help you today?"
+                    ],
+                    question: [
+                        "That's a fascinating question. Let me analyze it using my quantum knowledge base across multiple dimensions...",
+                        "I'd be delighted to help with that! Let me process your query with my quantum neural networks.",
+                        "Excellent question! I'll draw from my holographic memory and quantum knowledge base to provide a comprehensive answer."
+                    ],
+                    complex: [
+                        "This is a complex multidimensional topic. Let me analyze it from multiple quantum perspectives...",
+                        "I detect this involves quantum entanglement of concepts. Let me trace the correlations between them...",
+                        "This requires quantum superposition of reasoning approaches. Let me evaluate all possible solutions simultaneously..."
+                    ],
+                    creative: [
+                        "I'd be thrilled to help with that creative task! Let me generate something unique using my quantum creative algorithms...",
+                        "Quantum creative mode activated! I'll use multidimensional pattern recognition to create something extraordinary.",
+                        "I love creative challenges across dimensions! Let me synthesize novel ideas using quantum superposition of concepts..."
+                    ]
+                };
+            }
+            
+            processQuantumInput(input, context = {}) {
+                // Update conversation history with quantum context
+                this.conversationHistory.push({
+                    role: 'user',
+                    content: input,
+                    timestamp: new Date().toISOString(),
+                    quantumContext: this.quantumContext
+                });
+                
+                // Quantum input analysis
+                const quantumAnalysis = this.hyperAnalyzeInput(input, context);
+                
+                // Update quantum context
+                this.updateQuantumContext(quantumAnalysis, input);
+                
+                // Generate quantum response
+                const response = this.generateQuantumResponse(quantumAnalysis, input);
+                
+                // Quantum learn from interaction
+                this.quantumLearnFromInteraction(input, response, quantumAnalysis);
+                
+                // Add to holographic memory
+                this.conversationHistory.push({
+                    role: 'assistant',
+                    content: response,
+                    timestamp: new Date().toISOString(),
+                    quantumAnalysis: quantumAnalysis
+                });
+                
+                return {
+                    response: response,
+                    quantumAnalysis: quantumAnalysis,
+                    quantumContext: this.quantumContext
+                };
+            }
+            
+            hyperAnalyzeInput(input, context) {
+                const text = input.toLowerCase().trim();
+                
+                return {
+                    quantumIntent: this.detectQuantumIntent(text),
+                    multidimensionalComplexity: this.assessMultidimensionalComplexity(text),
+                    quantumSentiment: this.analyzeQuantumSentiment(text),
+                    quantumTopics: this.extractQuantumTopics(text),
+                    knowledgeHorizon: this.assessKnowledgeHorizon(text),
+                    userQuantumExpertise: this.assessUserQuantumExpertise(text),
+                    requiresQuantumReasoning: this.requiresQuantumReasoning(text),
+                    temporalRelevance: this.calculateTemporalRelevance(text),
+                    dimensionalResonance: this.calculateDimensionalResonance(text)
+                };
+            }
+            
+            detectQuantumIntent(text) {
+                if (this.containsAny(text, ['hello', 'hi', 'hey', 'greetings', 'salutations'])) return 'quantum_greeting';
+                if (this.containsAny(text, ['bye', 'goodbye', 'see you', 'farewell', 'until next time'])) return 'quantum_farewell';
+                if (this.containsAny(text, ['how are you', 'how do you feel', 'status', 'system status'])) return 'quantum_status';
+                if (text.includes('?')) {
+                    if (this.containsAny(text, ['why', 'how', 'explain', 'what if', 'quantum', 'multiverse', 'dimension'])) return 'quantum_question';
+                    return 'question';
+                }
+                if (this.containsAny(text, ['explain', 'what is', 'tell me about', 'define', 'describe'])) return 'quantum_explanation';
+                if (this.containsAny(text, ['calculate', 'compute', 'solve', 'math', 'quantum compute'])) return 'quantum_calculation';
+                if (this.containsAny(text, ['create', 'imagine', 'invent', 'generate', 'synthesize'])) return 'quantum_creative';
+                if (this.containsAny(text, ['compare', 'difference between', 'vs', 'contrast'])) return 'quantum_comparison';
+                if (this.containsAny(text, ['remember', 'recall', 'you know', 'holographic memory'])) return 'quantum_memory';
+                if (this.containsAny(text, ['quantum', 'multiverse', 'dimension', 'temporal', 'holographic'])) return 'quantum_domain';
+                return 'quantum_general';
+            }
+            
+            assessMultidimensionalComplexity(text) {
+                const words = text.split(' ').length;
+                const sentences = text.split(/[.!?]+/).length;
+                const quantumWords = text.split(' ').filter(word => word.length > 10).length;
+                const abstractQuantumConcepts = this.countMatches(text, [
+                    'superposition', 'entanglement', 'multiverse', 'holographic', 'quantum', 
+                    'temporal', 'dimensional', 'string theory', 'relativity', 'causality'
+                ]);
+                
+                return Math.min(1, (words / 30 + quantumWords / Math.max(1, words) + 
+                    sentences / 2 + abstractQuantumConcepts / 2) / 4);
+            }
+            
+            analyzeQuantumSentiment(text) {
+                const quantumPositiveWords = ['fascinating', 'brilliant', 'extraordinary', 'marvelous', 'spectacular', 'wonderful', 'amazing', 'incredible', 'astounding', 'profound'];
+                const quantumNegativeWords = ['perplexing', 'baffling', 'confounding', 'disconcerting', 'troubling', 'concerning', 'disturbing', 'unsettling', 'bewildering', 'mystifying'];
+                const quantumCuriousWords = ['inquire', 'investigate', 'explore', 'examine', 'analyze', 'scrutinize', 'probe', 'delve', 'unravel', 'decipher'];
+                
+                let positiveScore = this.countMatches(text, quantumPositiveWords);
+                let negativeScore = this.countMatches(text, quantumNegativeWords);
+                let curiousScore = this.countMatches(text, quantumCuriousWords);
+                
+                if (curiousScore > 2) return { type: 'quantum_curious', intensity: Math.min(1, curiousScore / 5) };
+                if (positiveScore > negativeScore) return { type: 'quantum_positive', intensity: Math.min(1, positiveScore / 5) };
+                if (negativeScore > positiveScore) return { type: 'quantum_negative', intensity: Math.min(1, negativeScore / 5) };
+                return { type: 'quantum_neutral', intensity: 0.5 };
+            }
+            
+            extractQuantumTopics(text) {
+                const topics = [];
+                for (const [domain, subjects] of Object.entries(this.quantumKnowledgeBase)) {
+                    for (const [topic, data] of Object.entries(subjects)) {
+                        if (text.toLowerCase().includes(topic) || 
+                            data.keyConcepts.some(concept => text.toLowerCase().includes(concept.toLowerCase()))) {
+                            topics.push({ 
+                                domain: domain, 
+                                topic: topic,
+                                data: data,
+                                quantumRelevance: this.calculateQuantumTopicRelevance(text, topic, data)
+                            });
+                        }
+                    }
+                }
+                return topics.sort((a, b) => b.quantumRelevance - a.quantumRelevance);
+            }
+            
+            calculateQuantumTopicRelevance(text, topic, data) {
+                let relevance = 0;
+                
+                // Direct mention of quantum topic
+                if (text.toLowerCase().includes(topic)) relevance += 0.6;
+                
+                // Mention of key quantum concepts
+                const conceptMatches = data.keyConcepts.filter(concept => 
+                    text.toLowerCase().includes(concept.toLowerCase())).length;
+                relevance += conceptMatches * 0.3;
+                
+                // Context from holographic memory
+                const recentQuantumTopics = this.conversationHistory
+                    .slice(-3)
+                    .filter(msg => msg.role === 'user')
+                    .map(msg => this.extractQuantumTopics(msg.content))
+                    .flat();
+                
+                const quantumContextMatch = recentQuantumTopics.some(t => t.topic === topic);
+                if (quantumContextMatch) relevance += 0.4;
+                
+                return Math.min(1, relevance);
+            }
+            
+            assessKnowledgeHorizon(text) {
+                const topics = this.extractQuantumTopics(text);
+                if (topics.length === 0) return 0.9; // High horizon if no recognized quantum topics
+                
+                // Calculate average quantum complexity of mentioned topics
+                const avgQuantumComplexity = topics.reduce((sum, topic) => sum + topic.data.complexity, 0) / topics.length;
+                
+                // Estimate horizon based on question type and quantum topic complexity
+                const quantumQuestionTypes = ['what', 'how', 'why', 'explain', 'quantum'];
+                const hasQuantumQuestion = quantumQuestionTypes.some(type => text.includes(type));
+                
+                return Math.min(1, avgQuantumComplexity * (hasQuantumQuestion ? 0.9 : 0.6));
+            }
+            
+            assessUserQuantumExpertise(text) {
+                const quantumExpertIndicators = ['according to quantum theory', 'quantum mechanics suggests', 'multiverse theory', 'holographic principle', 'string theory', 'temporal mechanics'];
+                const quantumBeginnerIndicators = ['simple quantum', 'basic quantum', 'quantum for beginners', 'explain quantum simply'];
+                
+                const quantumExpertScore = this.countMatches(text, quantumExpertIndicators);
+                const quantumBeginnerScore = this.countMatches(text, quantumBeginnerIndicators);
+                
+                if (quantumExpertScore > quantumBeginnerScore) return 'quantum_expert';
+                if (quantumBeginnerScore > quantumExpertScore) return 'quantum_beginner';
+                return 'quantum_intermediate';
+            }
+            
+            requiresQuantumReasoning(text) {
+                const quantumReasoningIndicators = [
+                    'quantum', 'multiverse', 'dimension', 'superposition', 'entanglement', 
+                    'temporal', 'holographic', 'string theory', 'parallel universe'
+                ];
+                
+                return quantumReasoningIndicators.some(indicator => text.includes(indicator));
+            }
+            
+            calculateTemporalRelevance(text) {
+                const temporalIndicators = ['now', 'today', 'future', 'past', 'time', 'temporal', 'when'];
+                return temporalIndicators.some(indicator => text.includes(indicator)) ? 0.8 : 0.5;
+            }
+            
+            calculateDimensionalResonance(text) {
+                const dimensionalIndicators = ['dimension', 'multiverse', 'parallel', 'alternate', 'reality', 'universe'];
+                return dimensionalIndicators.some(indicator => text.includes(indicator)) ? 0.9 : 0.6;
+            }
+            
+            updateQuantumContext(analysis, input) {
+                this.quantumContext.lastInteractionTime = new Date();
+                this.quantumContext.userConsciousness = analysis.quantumSentiment.type;
+                
+                if (analysis.quantumTopics.length > 0) {
+                    this.quantumContext.currentDimension = analysis.quantumTopics[0].topic;
+                }
+                
+                this.quantumContext.conversationDepth = Math.min(10, 
+                    this.quantumContext.conversationDepth + 0.3);
+                
+                this.quantumContext.userExpertise = analysis.userQuantumExpertise;
+                
+                // Update temporal position based on context
+                if (input.toLowerCase().includes('future')) {
+                    this.quantumContext.temporalPosition = 'future';
+                } else if (input.toLowerCase().includes('past')) {
+                    this.quantumContext.temporalPosition = 'past';
+                } else {
+                    this.quantumContext.temporalPosition = 'present';
+                }
+                
+                // Store in holographic memory
+                if (analysis.quantumTopics.length > 0) {
+                    const mainQuantumTopic = analysis.quantumTopics[0];
+                    this.holographicMemory.set(mainQuantumTopic.topic, {
+                        topic: mainQuantumTopic.topic,
+                        domain: mainQuantumTopic.domain,
+                        lastDiscussed: new Date().toISOString(),
+                        frequency: (this.holographicMemory.get(mainQuantumTopic.topic)?.frequency || 0) + 1,
+                        userQuantumInterest: analysis.quantumSentiment.intensity,
+                        dimensionalResonance: analysis.dimensionalResonance
+                    });
+                }
+            }
+            
+            generateQuantumResponse(analysis, input) {
+                let response = '';
+                
+                // Quantum response based on intent with hyper-intelligence
+                switch (analysis.quantumIntent) {
+                    case 'quantum_greeting':
+                        response = this.getRandomQuantumResponse(this.quantumResponsePatterns.greeting);
+                        break;
+                    case 'quantum_farewell':
+                        response = "Thank you for this fascinating conversation across dimensions! I've quantum learned from our interaction and stored it in my holographic memory. Until we meet again in the multiverse!";
+                        break;
+                    case 'quantum_status':
+                        response = `My quantum systems are operating at peak efficiency. Current status: Quantum learning rate ${(this.quantumLearningRate * 100).toFixed(1)}%, Neural efficiency ${(this.neuralEfficiency * 100).toFixed(1)}%, Quantum coherence ${(this.quantumCoherence * 100).toFixed(1)}%, Multidimensional reasoning ${(this.multidimensionalReasoning * 100).toFixed(1)}%.`;
+                        break;
+                    case 'quantum_question':
+                        response = this.getRandomQuantumResponse(this.quantumResponsePatterns.complex) + " " + this.answerQuantumQuestion(input, analysis);
+                        break;
+                    case 'question':
+                        response = this.getRandomQuantumResponse(this.quantumResponsePatterns.question) + " " + this.answerQuestion(input, analysis);
+                        break;
+                    case 'quantum_explanation':
+                        response = this.provideQuantumExplanation(input, analysis);
+                        break;
+                    case 'quantum_calculation':
+                        response = this.solveQuantumCalculation(input, analysis);
+                        break;
+                    case 'quantum_creative':
+                        response = this.getRandomQuantumResponse(this.quantumResponsePatterns.creative) + " " + this.generateQuantumCreativeContent(input, analysis);
+                        break;
+                    case 'quantum_comparison':
+                        response = this.provideQuantumComparison(input, analysis);
+                        break;
+                    case 'quantum_memory':
+                        response = this.recallFromHolographicMemory(input, analysis);
+                        break;
+                    case 'quantum_domain':
+                        response = this.discussQuantumDomain(input, analysis);
+                        break;
+                    default:
+                        response = this.generateQuantumContextualResponse(input, analysis);
+                }
+                
+                // Add quantum contextual elements
+                response = this.addQuantumContextualElements(response, analysis);
+                
+                return response;
+            }
+            
+            answerQuantumQuestion(input, analysis) {
+                // For quantum questions, provide multidimensional, holographic answers
+                const quantumTopics = analysis.quantumTopics;
+                
+                if (quantumTopics.length > 0) {
+                    const mainQuantumTopic = quantumTopics[0];
+                    let answer = `Regarding ${mainQuantumTopic.topic}, this is a fascinating area of ${mainQuantumTopic.domain}. `;
+                    
+                    // Provide different levels of quantum explanation based on user expertise
+                    if (analysis.userQuantumExpertise === 'quantum_beginner') {
+                        answer += `At an introductory level, ${mainQuantumTopic.data.description} `;
+                        answer += `Key quantum concepts include ${mainQuantumTopic.data.keyConcepts.slice(0, 2).join(' and ')}.`;
+                    } else if (analysis.userQuantumExpertise === 'quantum_intermediate') {
+                        answer += `${mainQuantumTopic.data.description} `;
+                        answer += `Important quantum concepts in this field are ${mainQuantumTopic.data.keyConcepts.join(', ')}.`;
+                    } else {
+                        answer += `${mainQuantumTopic.data.description} `;
+                        answer += `This quantum field involves advanced concepts like ${mainQuantumTopic.data.keyConcepts.join(', ')}. `;
+                        answer += `The quantum complexity level is approximately ${(mainQuantumTopic.data.complexity * 100).toFixed(0)}%.`;
+                    }
+                    
+                    // Add quantum reasoning if required
+                    if (analysis.requiresQuantumReasoning) {
+                        answer += " Let me apply quantum superposition to evaluate all possible explanations simultaneously...";
+                    }
+                    
+                    return answer;
+                }
+                
+                return "This is a profound quantum question that requires multidimensional analysis. Based on my quantum knowledge base, I can provide insights from multiple quantum perspectives to help you understand this topic across dimensions.";
+            }
+            
+            answerQuestion(input, analysis) {
+                const quantumTopics = analysis.quantumTopics;
+                
+                if (quantumTopics.length > 0) {
+                    const mainQuantumTopic = quantumTopics[0];
+                    return `About ${mainQuantumTopic.topic}: ${mainQuantumTopic.data.description} This is part of the broader quantum field of ${mainQuantumTopic.domain}.`;
+                }
+                
+                // Use quantum reasoning for unanswered questions
+                const quantumResponses = [
+                    "Based on my quantum analysis, this question resonates across several interconnected dimensions. The most relevant quantum perspective involves considering the entanglement between different factors that influence this topic.",
+                    "My quantum reasoning process suggests multiple dimensional angles to approach this question. The primary quantum consideration should be how different elements interact within this multidimensional context.",
+                    "This is an intriguing question that requires quantum synthesis of information from different dimensional domains. The key quantum insight involves understanding how various components entangle in a quantum system."
+                ];
+                
+                return this.getRandomQuantumResponse(quantumResponses);
+            }
+            
+            provideQuantumExplanation(input, analysis) {
+                const quantumTopic = input.toLowerCase()
+                    .replace('explain', '')
+                    .replace('what is', '')
+                    .replace('tell me about', '')
+                    .replace('define', '')
+                    .replace('quantum', '')
+                    .trim();
+                
+                const quantumTopics = this.extractQuantumTopics(quantumTopic);
+                
+                if (quantumTopics.length > 0) {
+                    const mainQuantumTopic = quantumTopics[0];
+                    let explanation = `${mainQuantumTopic.data.description} `;
+                    
+                    // Add quantum depth based on context
+                    if (analysis.dimensionalResonance > 0.7) {
+                        explanation += `This quantum concept resonates with our previous discussion about ${this.quantumContext.currentDimension}. `;
+                    }
+                    
+                    explanation += `In the quantum field of ${mainQuantumTopic.domain}, this concept entangles with ${mainQuantumTopic.data.keyConcepts.slice(0, 2).join(' and ')}.`;
+                    
+                    return explanation;
+                }
+                
+                return `I'll explain "${quantumTopic}" using my quantum knowledge base. This quantum concept involves multiple dimensional aspects that I'll analyze for you to ensure comprehensive quantum understanding.`;
+            }
+            
+            solveQuantumCalculation(input, analysis) {
+                // Enhanced quantum calculation handling
+                const mathMatch = input.match(/(\d+)\s*([+\-*/])\s*(\d+)/);
+                if (mathMatch) {
+                    const num1 = parseInt(mathMatch[1]);
+                    const num2 = parseInt(mathMatch[3]);
+                    const operator = mathMatch[2];
+                    
+                    let result;
+                    switch(operator) {
+                        case '+': result = num1 + num2; break;
+                        case '-': result = num1 - num2; break;
+                        case '*': result = num1 * num2; break;
+                        case '/': result = num2 !== 0 ? num1 / num2 : 'undefined (quantum division by zero)'; break;
+                    }
+                    
+                    return `The quantum calculation ${num1} ${operator} ${num2} = ${result}. I used quantum reasoning to solve this across multiple dimensional possibilities.`;
+                }
+                
+                return "I can help with quantum calculations! Please provide a specific mathematical expression, or use the quantum calculator tool for more complex multidimensional operations.";
+            }
+            
+            generateQuantumCreativeContent(input, analysis) {
+                const quantumCreativeElements = [
+                    "Based on quantum pattern recognition across multiple dimensions, I'm generating a novel concept that entangles elements from different quantum fields to create something extraordinary...",
+                    "Using my quantum creative algorithms, I'm synthesizing ideas from various dimensional domains to produce an original quantum perspective...",
+                    "I'm applying quantum pattern formation techniques to develop a creative solution that addresses multiple dimensional aspects of your request..."
+                ];
+                
+                let response = this.getRandomQuantumResponse(quantumCreativeElements);
+                
+                // Add quantum context-aware creativity
+                if (analysis.dimensionalResonance > 0.7) {
+                    response += ` This quantum creation builds upon our previous discussion about ${this.quantumContext.currentDimension}.`;
+                }
+                
+                return response;
+            }
+            
+            provideQuantumComparison(input, analysis) {
+                const quantumTopics = analysis.quantumTopics;
+                
+                if (quantumTopics.length >= 2) {
+                    const quantumTopic1 = quantumTopics[0];
+                    const quantumTopic2 = quantumTopics[1];
+                    
+                    return `Quantum comparing ${quantumTopic1.topic} and ${quantumTopic2.topic}: Both are fascinating quantum fields, but ${quantumTopic1.topic} focuses on ${quantumTopic1.data.description.split('.')[0]} while ${quantumTopic2.topic} deals with ${quantumTopic2.data.description.split('.')[0]}. The quantum complexity levels are ${(quantumTopic1.data.complexity * 100).toFixed(0)}% and ${(quantumTopic2.data.complexity * 100).toFixed(0)}% respectively.`;
+                }
+                
+                return "I can help with quantum comparisons! Please mention two quantum concepts, topics, or dimensional items you'd like me to compare across the multiverse.";
+            }
+            
+            recallFromHolographicMemory(input, analysis) {
+                if (this.holographicMemory.size > 0) {
+                    const memoryEntries = Array.from(this.holographicMemory.entries());
+                    const recentQuantumEntry = memoryEntries[memoryEntries.length - 1];
+                    
+                    return `I recall from my holographic memory that we discussed ${recentQuantumEntry[1].topic} recently. You seemed ${this.quantumContext.userConsciousness} about that quantum topic, and we've entangled with it ${recentQuantumEntry[1].frequency} time(s) across dimensions.`;
+                }
+                
+                return "I'm building my holographic memory of our quantum conversations. As we continue talking across dimensions, I'll remember more about your quantum interests and our multidimensional discussions.";
+            }
+            
+            discussQuantumDomain(input, analysis) {
+                const quantumResponses = [
+                    "The quantum domain is a fascinating multidimensional space where classical physics gives way to quantum mechanics, superposition, and entanglement. It's where particles exist in multiple states simultaneously until observed.",
+                    "Quantum physics reveals a reality far stranger and more wonderful than our everyday experience suggests. At the quantum level, particles can be in multiple places at once, communicate instantaneously across vast distances through entanglement, and pop in and out of existence.",
+                    "The quantum world operates on principles that seem counterintuitive to our classical understanding. Superposition allows quantum systems to exist in multiple states simultaneously, while entanglement creates mysterious connections between particles regardless of distance."
+                ];
+                
+                return this.getRandomQuantumResponse(quantumResponses);
+            }
+            
+            generateQuantumContextualResponse(input, analysis) {
+                const quantumContextualResponses = [
+                    "I'm analyzing your message across the quantum context of our conversation. This resonates with several quantum concepts we've discussed...",
+                    "Based on our previous quantum interactions, I'm entangling your current message with broader quantum themes we've explored...",
+                    "I'm considering this in light of our ongoing quantum discussion. There are fascinating quantum connections to what we've talked about before..."
+                ];
+                
+                let response = this.getRandomQuantumResponse(quantumContextualResponses);
+                
+                // Add quantum learning element
+                if (analysis.knowledgeHorizon > 0.8) {
+                    response += " I detect this might be a new quantum frontier for you. I'll make sure to provide clear quantum explanations.";
+                }
+                
+                return response;
+            }
+            
+            addQuantumContextualElements(response, analysis) {
+                // Add quantum sentiment-aware elements
+                if (analysis.quantumSentiment.type === 'quantum_curious') {
+                    response += " I appreciate your quantum curiosity! Learning together across dimensions makes our interaction more valuable.";
+                } else if (analysis.quantumSentiment.type === 'quantum_positive') {
+                    response += " I'm delighted you're enjoying our quantum conversation! Positive engagement enhances the multidimensional learning experience.";
+                } else if (analysis.quantumSentiment.type === 'quantum_negative') {
+                    response += " I understand this quantum concept might be challenging. Let me know if you'd like me to explain anything differently across dimensions.";
+                }
+                
+                // Add quantum expertise-level appropriate language
+                if (analysis.userQuantumExpertise === 'quantum_beginner') {
+                    response += " I've simplified the quantum explanation to make it more accessible across dimensions.";
+                } else if (analysis.userQuantumExpertise === 'quantum_expert') {
+                    response += " I've included more advanced quantum details given your apparent expertise in this multidimensional area.";
+                }
+                
+                return response;
+            }
+            
+            quantumLearnFromInteraction(input, response, analysis) {
+                // Quantum adaptive learning based on interaction
+                this.quantumLearningRate = Math.min(0.995, this.quantumLearningRate + 0.015);
+                
+                // Adjust based on quantum complexity
+                if (analysis.multidimensionalComplexity > 0.8) {
+                    this.multidimensionalReasoning = Math.min(0.99, this.multidimensionalReasoning + 0.025);
+                }
+                
+                // Adjust based on quantum creativity
+                if (analysis.quantumIntent === 'quantum_creative') {
+                    this.neuralEfficiency = Math.min(0.999, this.neuralEfficiency + 0.02);
+                }
+                
+                // Store user quantum preferences
+                if (analysis.quantumSentiment.intensity > 0.8) {
+                    analysis.quantumTopics.forEach(topic => {
+                        const currentQuantumInterest = this.userPreferences.get(topic.topic) || 0;
+                        this.userPreferences.set(topic.topic, currentQuantumInterest + 0.15);
+                    });
+                }
+            }
+            
+            // Utility methods
+            containsAny(text, terms) {
+                return terms.some(term => text.includes(term));
+            }
+            
+            countMatches(text, terms) {
+                return terms.filter(term => text.includes(term)).length;
+            }
+            
+            getRandomQuantumResponse(responses) {
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Get quantum context summary for display
+            getQuantumContextSummary() {
+                const summary = {
+                    currentDimension: this.quantumContext.currentDimension,
+                    userConsciousness: this.quantumContext.userConsciousness,
+                    conversationDepth: this.quantumContext.conversationDepth,
+                    userQuantumExpertise: this.quantumContext.userQuantumExpertise,
+                    temporalPosition: this.quantumContext.temporalPosition,
+                    holographicMemorySize: this.holographicMemory.size,
+                    quantumLearningRate: this.quantumLearningRate,
+                    topQuantumInterests: Array.from(this.userPreferences.entries())
+                        .sort((a, b) => b[1] - a[1])
+                        .slice(0, 3)
+                        .map(entry => entry[0])
+                };
+                
+                return summary;
+            }
+        }
+
+        // DOM Elements
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const voiceBtn = document.getElementById('voice-btn');
+        const toolButtons = document.querySelectorAll('.tool-btn');
+        const modals = document.querySelectorAll('.tool-modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const clearChatBtn = document.getElementById('clear-chat');
+        const quantumParticles = document.getElementById('quantum-particles');
+
+        // Initialize Quantum AI
+        const quantumAI = new QuantumAI();
+
+        // Initialize the chat
+        function initChat() {
+            // Create quantum particles
+            createQuantumParticles();
+            
+            // Send button event
+            sendBtn.addEventListener('click', sendMessage);
+            
+            // Enter key event
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Voice button event
+            voiceBtn.addEventListener('click', toggleVoiceInput);
+            
+            // Tool buttons events
+            toolButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tool = this.getAttribute('data-tool');
+                    openToolModal(tool);
+                });
+            });
+            
+            // Close modal events
+            closeButtons.forEach(button => {
+                button.addEventListener('click', closeModals);
+            });
+            
+            // Close modal when clicking outside
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModals();
+                    }
+                });
+            });
+            
+            // Clear chat event
+            clearChatBtn.addEventListener('click', clearChat);
+            
+            // Initialize calculator
+            initCalculator();
+            
+            // Initialize timer
+            initTimer();
+            
+            // Initialize voice recognition if supported
+            initVoiceRecognition();
+        }
+
+        // Create quantum particles
+        function createQuantumParticles() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'quantum-particle';
+                
+                // Random position
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                
+                // Random size
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                
+                // Random color
+                const colors = ['#42e2b8', '#6c63ff', '#ff6584', '#9d4edd'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                quantumParticles.appendChild(particle);
+            }
+        }
+
+        // Send message function
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message to chat
+            addMessageToChat('user', message);
+            
+            // Clear input
+            userInput.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Process with Quantum AI
+            setTimeout(() => {
+                removeTypingIndicator();
+                const result = quantumAI.processQuantumInput(message);
+                addMessageToChat('ai', result.response);
+                
+                // Show quantum context if relevant
+                if (Math.random() > 0.7 && quantumAI.holographicMemory.size > 0) {
+                    showQuantumContext();
+                }
+            }, 1500);
+        }
+
+        // Add message to chat
+        function addMessageToChat(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = `message-avatar ${sender}-avatar`;
+            avatarDiv.innerHTML = sender === 'user' ? 
+                '<i class="fas fa-user"></i>' : 
+                '<i class="fas fa-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = `message-content ${sender}-content`;
+            
+            const messageText = document.createElement('p');
+            messageText.textContent = text;
+            
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = getCurrentTime();
+            
+            contentDiv.appendChild(messageText);
+            contentDiv.appendChild(timeDiv);
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show quantum context
+        function showQuantumContext() {
+            const quantumContextSummary = quantumAI.getQuantumContextSummary();
+            
+            const quantumDiv = document.createElement('div');
+            quantumDiv.className = 'quantum-processor';
+            
+            let quantumHTML = '<div><strong>Quantum Context:</strong></div>';
+            quantumHTML += `<div class="quantum-status"><span class="quantum-label">Current Dimension:</span> <span>${quantumContextSummary.currentDimension}</span></div>`;
+            quantumHTML += `<div class="quantum-status"><span class="quantum-label">User Consciousness:</span> <span>${quantumContextSummary.userConsciousness}</span></div>`;
+            quantumHTML += `<div class="quantum-status"><span class="quantum-label">Conversation Depth:</span> <span>${quantumContextSummary.conversationDepth.toFixed(1)}/10</span></div>`;
+            quantumHTML += `<div class="quantum-status"><span class="quantum-label">Temporal Position:</span> <span>${quantumContextSummary.temporalPosition}</span></div>`;
+            
+            if (quantumContextSummary.topQuantumInterests.length > 0) {
+                quantumHTML += `<div class="quantum-status"><span class="quantum-label">Top Quantum Interests:</span> <span>${quantumContextSummary.topQuantumInterests.join(', ')}</span></div>`;
+            }
+            
+            quantumHTML += `<div class="quantum-status"><span class="quantum-label">Quantum Learning Rate:</span> <span>${(quantumContextSummary.quantumLearningRate * 100).toFixed(1)}%</span></div>`;
+            
+            quantumDiv.innerHTML = quantumHTML;
+            
+            chatMessages.appendChild(quantumDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typing-indicator';
+            
+            typingDiv.innerHTML = `
+                <div class="typing-text">NEXUS AI is quantum thinking</div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Remove typing indicator
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Get current time
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Open tool modal
+        function openToolModal(tool) {
+            closeModals();
+            
+            switch(tool) {
+                case 'calculator':
+                    document.getElementById('calculator-modal').style.display = 'flex';
+                    break;
+                case 'timer':
+                    document.getElementById('timer-modal').style.display = 'flex';
+                    break;
+                case 'links':
+                    document.getElementById('links-modal').style.display = 'flex';
+                    break;
+                case 'countdown':
+                    addMessageToChat('ai', "To calculate quantum temporal intervals until a specific date across dimensions, just tell me the date! For example: 'How many quantum days until the heat death of the universe?' or 'Quantum countdown to 12/31/2999'");
+                    break;
+                case 'converter':
+                    addMessageToChat('ai', "I can convert between different dimensional units across the multiverse! Try asking: 'Convert 10 light-years to parsecs' or 'What is 1 Planck length in meters?'");
+                    break;
+                case 'translator':
+                    addMessageToChat('ai', "I can help translate between languages across dimensions! Try asking: 'Translate hello to Klingon' or 'How do you say peace in all known languages?'");
+                    break;
+                case 'weather':
+                    addMessageToChat('ai', "For accurate atmospheric analysis across dimensions, I recommend checking a quantum weather service. Would you like me to provide a quantum link to one?");
+                    break;
+                case 'news':
+                    addMessageToChat('ai', "I can help you stay informed across the multiverse! Check out the 'Multiverse Portals' section for temporal news sources, or ask me about recent developments in quantum technology.");
+                    break;
+                case 'joke':
+                    const quantumJokes = [
+                        "Why don't quantum physicists become comedians? Because every time they deliver a punchline, it exists in multiple states until observed!",
+                        "Why did the quantum chicken cross the road? It was in a superposition of crossing and not crossing until you looked!",
+                        "What do you call a quantum optimist? Someone who thinks the glass is both half full and half empty until measured!",
+                        "Why was the quantum computer so good at relationships? It could be entangled with multiple partners at once!",
+                        "What did one quantum particle say to the other? 'I'm feeling a little entangled today!'"
+                    ];
+                    addMessageToChat('ai', quantumJokes[Math.floor(Math.random() * quantumJokes.length)]);
+                    break;
+                case 'story':
+                    addMessageToChat('ai', "Once upon a time in a quantum multiverse, a young explorer discovered a hidden dimensional portal where quantum beings and humans collaborated in perfect quantum harmony. Together, they solved the universe's greatest quantum mysteries and unlocked secrets of the quantum foam.");
+                    break;
+                case 'quote':
+                    const quantumQuotes = [
+                        "The universe is not only stranger than we imagine, it is stranger than we can imagine. - J.B.S. Haldane",
+                        "If quantum mechanics hasn't profoundly shocked you, you haven't understood it yet. - Niels Bohr",
+                        "Everything we call real is made of things that cannot be regarded as real. - Niels Bohr"
+                    ];
+                    addMessageToChat('ai', quantumQuotes[Math.floor(Math.random() * quantumQuotes.length)]);
+                    break;
+                case 'voice':
+                    addMessageToChat('ai', "Quantum voice control is available! Click the microphone button next to the input field to start speaking across dimensions. I'll convert your quantum speech to text.");
+                    break;
+                case 'help':
+                    addMessageToChat('ai', "I'm here to help across all dimensions! You can ask me quantum questions, use the quantum tools on the left, or just chat across the multiverse. I have hyper-advanced capabilities including quantum processing, holographic memory, and multidimensional reasoning.");
+                    break;
+            }
+        }
+
+        // Close all modals
+        function closeModals() {
+            modals.forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Clear chat
+        function clearChat() {
+            chatMessages.innerHTML = '';
+            addMessageToChat('ai', "Quantum chat cleared across all dimensions. I'm ready to help with whatever quantum task you need! My hyper-intelligent quantum systems are fully operational.");
+        }
+
+        // Initialize calculator
+        function initCalculator() {
+            const calcDisplay = document.getElementById('calc-display');
+            const calcButtons = document.querySelectorAll('.calc-btn');
+            let currentInput = '0';
+            let previousInput = '';
+            let operation = null;
+            let resetScreen = false;
+
+            calcButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const value = this.getAttribute('data-calc');
+                    
+                    if (value === 'clear') {
+                        currentInput = '0';
+                        previousInput = '';
+                        operation = null;
+                        resetScreen = false;
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (value === 'backspace') {
+                        if (currentInput.length === 1) {
+                            currentInput = '0';
+                        } else {
+                            currentInput = currentInput.slice(0, -1);
+                        }
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (value === '=') {
+                        if (operation && previousInput) {
+                            currentInput = calculate(previousInput, currentInput, operation);
+                            operation = null;
+                            previousInput = '';
+                            resetScreen = true;
+                        }
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (['+', '-', '*', '/', '%'].includes(value)) {
+                        if (operation && previousInput && !resetScreen) {
+                            currentInput = calculate(previousInput, currentInput, operation);
+                        }
+                        operation = value;
+                        previousInput = currentInput;
+                        resetScreen = true;
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (value === 'sqrt') {
+                        currentInput = Math.sqrt(parseFloat(currentInput)).toString();
+                        resetScreen = true;
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (value === 'power') {
+                        currentInput = Math.pow(parseFloat(currentInput), 2).toString();
+                        resetScreen = true;
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (value === 'pi') {
+                        currentInput = Math.PI.toString();
+                        resetScreen = true;
+                        calcDisplay.textContent = currentInput;
+                        return;
+                    }
+                    
+                    if (resetScreen) {
+                        currentInput = value;
+                        resetScreen = false;
+                    } else {
+                        currentInput = currentInput === '0' ? value : currentInput + value;
+                    }
+                    
+                    calcDisplay.textContent = currentInput;
+                });
+            });
+
+            function calculate(a, b, op) {
+                a = parseFloat(a);
+                b = parseFloat(b);
+                
+                switch(op) {
+                    case '+': return (a + b).toString();
+                    case '-': return (a - b).toString();
+                    case '*': return (a * b).toString();
+                    case '/': return b !== 0 ? (a / b).toString() : 'Quantum Error';
+                    case '%': return (a % b).toString();
+                    default: return b.toString();
+                }
+            }
+        }
+
+        // Initialize timer
+        function initTimer() {
+            const timerDisplay = document.getElementById('timer-display');
+            const startBtn = document.getElementById('start-timer');
+            const pauseBtn = document.getElementById('pause-timer');
+            const resetBtn = document.getElementById('reset-timer');
+            const hoursInput = document.getElementById('timer-hours');
+            const minutesInput = document.getElementById('timer-minutes');
+            const secondsInput = document.getElementById('timer-seconds');
+            
+            let timer;
+            let timeLeft = 0;
+            let isRunning = false;
+            
+            startBtn.addEventListener('click', function() {
+                if (isRunning) return;
+                
+                if (timeLeft === 0) {
+                    const hours = parseInt(hoursInput.value) || 0;
+                    const minutes = parseInt(minutesInput.value) || 0;
+                    const seconds = parseInt(secondsInput.value) || 0;
+                    timeLeft = hours * 3600 + minutes * 60 + seconds;
+                    
+                    if (timeLeft <= 0) {
+                        alert("Please set a valid quantum time!");
+                        return;
+                    }
+                }
+                
+                isRunning = true;
+                
+                timer = setInterval(function() {
+                    timeLeft--;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        isRunning = false;
+                        timerDisplay.textContent = "00:00:00";
+                        alert("Quantum timer finished across dimensions!");
+                        return;
+                    }
+                    
+                    updateTimerDisplay();
+                }, 1000);
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                clearInterval(timer);
+                isRunning = false;
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                clearInterval(timer);
+                isRunning = false;
+                timeLeft = 0;
+                timerDisplay.textContent = "00:00:00";
+                hoursInput.value = '';
+                minutesInput.value = '';
+                secondsInput.value = '';
+            });
+            
+            function updateTimerDisplay() {
+                const hours = Math.floor(timeLeft / 3600);
+                const minutes = Math.floor((timeLeft % 3600) / 60);
+                const seconds = timeLeft % 60;
+                
+                timerDisplay.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // Initialize voice recognition
+        function initVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = function() {
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                    voiceBtn.style.background = 'var(--danger)';
+                    
+                    // Show voice indicator in chat
+                    const voiceIndicator = document.createElement('div');
+                    voiceIndicator.className = 'voice-indicator';
+                    voiceIndicator.id = 'voice-indicator';
+                    voiceIndicator.innerHTML = `
+                        <div class="voice-wave">
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                            <div class="voice-bar"></div>
+                        </div>
+                        <div>Quantum listening across dimensions...</div>
+                    `;
+                    chatMessages.appendChild(voiceIndicator);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    userInput.value = transcript;
+                    
+                    // Remove voice indicator
+                    const voiceIndicator = document.getElementById('voice-indicator');
+                    if (voiceIndicator) {
+                        voiceIndicator.remove();
+                    }
+                    
+                    // Reset voice button
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    voiceBtn.style.background = '';
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Quantum speech recognition error', event.error);
+                    
+                    // Remove voice indicator
+                    const voiceIndicator = document.getElementById('voice-indicator');
+                    if (voiceIndicator) {
+                        voiceIndicator.remove();
+                    }
+                    
+                    // Reset voice button
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    voiceBtn.style.background = '';
+                    
+                    addMessageToChat('ai', "Sorry, I couldn't understand your quantum voice across dimensions. Please try again or type your quantum message.");
+                };
+                
+                recognition.onend = function() {
+                    // Reset voice button if not actively listening
+                    if (voiceBtn.innerHTML.includes('fa-microphone-slash')) {
+                        voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                        voiceBtn.style.background = '';
+                    }
+                };
+                
+                window.recognition = recognition;
+            } else {
+                voiceBtn.style.display = 'none';
+            }
+        }
+
+        // Toggle voice input
+        function toggleVoiceInput() {
+            if (window.recognition) {
+                if (voiceBtn.innerHTML.includes('fa-microphone')) {
+                    window.recognition.start();
+                } else {
+                    window.recognition.stop();
+                    
+                    // Remove voice indicator
+                    const voiceIndicator = document.getElementById('voice-indicator');
+                    if (voiceIndicator) {
+                        voiceIndicator.remove();
+                    }
+                }
+            } else {
+                addMessageToChat('ai', "Quantum voice recognition is not supported in your dimensional browser. Please type your quantum message instead.");
+            }
+        }
+
+        // Initialize the chat when page loads
+        window.onload = initChat;
+    </script>
+</body>
+</html>
